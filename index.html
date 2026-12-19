@@ -563,6 +563,57 @@
   }
   .est[hidden]{display:none}
 
+  /* ---------- 집에 있는 식재료 · 장보기 리셋 ---------- */
+  .pantry{
+    margin:14px 14px 0;background:#fff;border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:13px 14px 14px;
+  }
+  .pantry-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .pantry-head .pt{display:flex;align-items:center;gap:6px;min-width:0;font-size:13.5px;font-weight:800;color:#514963}
+  .pantry-head .pt .cnt{
+    flex:0 0 auto;font-size:11px;font-weight:800;color:#2F7A5D;background:#E4F4EC;
+    border-radius:999px;padding:2px 8px;line-height:1.35;white-space:nowrap;
+  }
+  .shopreset-btn{
+    flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+    border:1px solid var(--line);background:#FCFAF5;color:#8C7B99;border-radius:999px;padding:8px 12px;line-height:1.2;
+  }
+  .shopreset-btn:active{transform:scale(.98)}
+  .shopreset-btn.on{background:#FDF1EC;border-color:#EBC8BA;color:#B0533C}
+  .pantry-desc{margin:6px 0 0;font-size:11.5px;color:#8C84A0;line-height:1.55}
+  .pantry-form{display:flex;gap:7px;margin-top:9px}
+  .pantry-form input{
+    flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+    font-family:inherit;font-size:14px;background:#FFFDF8;color:var(--ink);
+  }
+  .pantry-form input::placeholder{color:#B5AEC0}
+  .pantry-form button{
+    flex:0 0 auto;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+    border-radius:12px;padding:11px 14px;border:1px solid #CBE3D6;background:#F1F9F4;color:#2F7A5D;
+  }
+  .pantry-form button:active{transform:scale(.98)}
+  .pantry-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .pchip{
+    display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:38px;padding:6px 7px 6px 12px;
+    font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.3;cursor:pointer;text-align:left;
+    background:#F1F9F4;border:1px solid #CBE3D6;color:#2F7A5D;border-radius:999px;
+  }
+  .pchip:active{background:#E1F1E8}
+  .pchip .pn{min-width:0;overflow-wrap:anywhere}
+  .pchip .px{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:rgba(47,122,93,.12);
+    display:grid;place-items:center;font-size:12px;line-height:1;color:#2F7A5D;
+  }
+  .pantry-empty{margin:9px 0 0;font-size:11.5px;color:#A9A2B4;line-height:1.55}
+  .shopreset-confirm{margin-top:11px;padding:10px 11px;border:1px solid #EBC8BA;background:#FDF6F3;border-radius:12px}
+  .shopreset-confirm[hidden]{display:none}
+  .shopreset-confirm p{margin:0;font-size:12px;color:#7A4A3C;line-height:1.55}
+  .shopreset-confirm .acts{display:flex;gap:6px;margin-top:9px;justify-content:flex-end}
+  .shopreset-confirm .btn{padding:9px 14px;font-size:12.5px}
+  .btn.danger{background:#C25A43;border-color:#C25A43;color:#fff}
+  .tag.pantry{color:#2F7A5D;background:#E4F4EC}
+  .item.resolved .tag.pantry{color:#8FB5A4;background:#EEF7F2}
+
   @keyframes flash{
     0%,100%{background:#fff}
     20%,60%{background:#FFF3D9}
@@ -583,7 +634,7 @@
     <div class="chips">
       <span class="chip plain" id="chipDays">메뉴 13종</span>
       <span class="chip" id="chipEaten">먹음 0/0</span>
-      <span class="chip" id="chipLeft">새로 살 재료 11개</span>
+      <span class="chip" id="chipLeft">남은 재료 25개</span>
     </div>
     <div class="dots" id="dots" aria-hidden="true"></div>
   </header>
@@ -661,7 +712,7 @@
     <p class="foot">
       목록에서 <b>+ 담기</b>를 누르면 위 ‘내가 담은 식단’의 선택한 날에 담겨요. 다 먹은 메뉴는 <b>✓</b>로 완료 체크!<br>
       어른용으로는 쌈장·김치·고춧가루만 곁들이면 따로 두 번 요리하지 않아도 돼요.<br>
-      지난주에서 넘어온 <b>이월 재료</b>(양배추 약 1/5통(350g) · 애호박 1/2개 · 대파 약 1/2단 · 감자 3~4개 · 양파 1~2개 · 슬라이스 치즈 1장 · 버터 약 125g · 우유 약 200ml · 마요네즈 조금 · 빵가루 거의 없음 · 밀가루 대부분 · 순한맛 카레가루 약 34g · 감자전분 약 450g · 멸치다시팩 9팩)를 먼저 써요. 장보기 탭에 <b>🏠 이월</b>로 표시돼 있어요.<br>
+      지난주에서 넘어온 <b>이월 재료</b>(양배추 약 1/5통(350g) · 애호박 1/2개 · 대파 약 1/2단 · 감자 3~4개 · 양파 1~2개 · 슬라이스 치즈 1장 · 버터 약 125g · 우유 약 200ml · 마요네즈 조금 · 빵가루 거의 없음 · 밀가루 대부분 · 순한맛 카레가루 약 34g · 감자전분 약 450g · 멸치다시팩 9팩)를 먼저 써요. 장보기 탭에는 <b>이월</b> 태그로 참고 분량만 적혀 있고, 장보기 체크는 <b>집에 있는 식재료</b>에 지금 있는 재료를 적은 대로 처음부터 매겨요.<br>
       담은 메뉴·먹음 체크·메모는 이 휴대폰에만 저장됩니다.<br>
       메모는 <b>📌 메모 기록 남기기</b>를 누르면 그날의 날짜·메뉴와 함께 <b>지난 메모 기록</b> 달력에 점으로 남아, 다음 주·다음 달이 되어도 골라 볼 수 있어요.<br>
       <b>📤 이번 주 기록 복사하기</b>를 누르면 이번 주 담은 메뉴·먹음 체크·메모가 한 덩어리 글로 복사돼, 채팅에 붙여넣어 다음 주 식단에 반영해 달라고 할 수 있어요.
@@ -674,33 +725,53 @@
 
   <!-- TAB 2 -->
   <main class="view" id="view-shop">
+    <section class="pantry" aria-label="집에 있는 식재료">
+      <div class="pantry-head">
+        <span class="pt"><span aria-hidden="true">🏠</span>집에 있는 식재료 <span class="cnt" id="pantryCount">0개</span></span>
+        <button class="shopreset-btn" type="button" data-action="shop-reset" id="shopResetBtn" aria-expanded="false" aria-controls="shopResetConfirm">↺ 장보기 리셋</button>
+      </div>
+      <p class="pantry-desc">지금 집에 있는 재료를 적어 두면 장보기 목록에서 자동으로 ‘🏠 집에 있음’이 되고, 예상 금액에서 빠져요.</p>
+      <form class="pantry-form" id="pantryForm" autocomplete="off">
+        <input id="pantryInput" type="text" maxlength="120" placeholder="예: 양파, 계란, 간장, 버터" aria-label="집에 있는 식재료 입력">
+        <button type="submit">추가</button>
+      </form>
+      <div class="pantry-chips" id="pantryChips"></div>
+      <div class="shopreset-confirm" id="shopResetConfirm" hidden>
+        <p>장보기 체크·직접 추가한 재료·집에 있는 식재료를 모두 비울까요? 담은 식단과 메모 기록은 그대로 남아요.</p>
+        <div class="acts">
+          <button class="btn" type="button" data-action="shop-reset-cancel">취소</button>
+          <button class="btn danger" type="button" data-action="shop-reset-ok" id="shopResetOk">장보기 리셋</button>
+        </div>
+      </div>
+    </section>
+
     <div class="ftoggle" role="tablist" aria-label="재료 보기 범위">
       <button class="ftb on" type="button" data-action="shop-filter" data-filter="all" id="ftAll">전체 재료 (25)</button>
       <button class="ftb" type="button" data-action="shop-filter" data-filter="plan" id="ftPlan">담은 메뉴 재료만</button>
     </div>
-    <div class="lvtoggle" role="tablist" aria-label="이월 재료 보기">
+    <div class="lvtoggle" role="tablist" aria-label="집에 있는 재료 보기">
       <button class="lvb on" type="button" data-action="shop-group" data-group="all" id="lvAll">재료 전체 25</button>
-      <button class="lvb" type="button" data-action="shop-group" data-group="new" id="lvNew">🛒 새로 살 것 11</button>
-      <button class="lvb" type="button" data-action="shop-group" data-group="carry" id="lvCarry">🏠 이월 재료 14</button>
+      <button class="lvb" type="button" data-action="shop-group" data-group="new" id="lvNew">🛒 새로 살 것 25</button>
+      <button class="lvb" type="button" data-action="shop-group" data-group="have" id="lvCarry">🏠 집에 있음 0</button>
     </div>
     <p class="flt-note" id="filterNote" hidden></p>
 
     <section class="summary" aria-live="polite">
-      <div class="big"><strong id="sumLeft">11</strong><span>개 더 사면 돼요</span></div>
+      <div class="big"><strong id="sumLeft">25</strong><span>개 더 사면 돼요</span></div>
       <div class="split">
         <span><i>🛒</i>담기 완료 <b id="sumCart">0</b></span>
-        <span><i>🏠</i>집에 있음 <b id="sumHave">14</b></span>
+        <span><i>🏠</i>집에 있음 <b id="sumHave">0</b></span>
         <span><i>🧾</i>전체 <b id="sumTotal">25</b></span>
       </div>
       <div class="est" id="sumEst" hidden></div>
-      <div class="bar" style="margin-top:9px"><span id="sumBar" style="width:56%"></span></div>
+      <div class="bar" style="margin-top:9px"><span id="sumBar" style="width:0%"></span></div>
     </section>
 
     <button class="helper-cta" type="button" data-action="open-helper">
       <span class="hi" aria-hidden="true">🛒</span>
       <span class="ht">
         <b>남은 재료 한 번에 담기 도우미</b>
-        <span id="helperCtaSub">남은 11개 · 용용이에게 맡기거나 하나씩 빠르게</span>
+        <span id="helperCtaSub">남은 25개 · 용용이에게 맡기거나 하나씩 빠르게</span>
       </span>
       <span class="go" aria-hidden="true">›</span>
     </button>
@@ -718,9 +789,11 @@
 
     <p class="foot">
       ‘컬리 검색’을 누르면 네이버에서 ‘컬리 + 재료명’으로 찾아 줍니다. 가격·재고는 링크에서 확인해 주세요.<br>
-      위 <b>🛒 새로 살 것</b>은 이번 주에 사야 하는 재료, <b>🏠 이월 재료</b>는 지난주에서 넘어와 집에 있는 재료예요. 이월 재료는 미리 ‘집에 있음’으로 표시해 두었으니, 다 쓰면 버튼을 다시 눌러 체크를 풀면 돼요.<br>    
+      맨 위 <b>🏠 집에 있는 식재료</b>에 지금 집에 있는 재료를 적으면(쉼표로 여러 개 한 번에) 장보기 목록에서 자동으로 <b>🏠 집에 있음</b>이 되고 예상 금액에서 빠져요. 직접 입력하지 않아도 <b>🏠 집에 있음</b> 버튼으로 하나씩 체크할 수 있어요.<br>
+      <b>🛒 새로 살 것</b>은 아직 집에 있는 것으로 확인되지 않아 사야 하는 재료, <b>🏠 집에 있음</b>은 집에 있는 재료예요. <b>이월</b> 태그는 지난주에서 넘어온 참고 분량이에요.<br>
       위 <b>담은 메뉴 재료만</b>을 고르면 식단에 담은 메뉴에 필요한 재료만 추려서 장볼 수 있어요. 재료 옆 금액은 <b>컬리 기준 예상 단가</b>(12/19 기준 추정)라 실제 가격과 다를 수 있어요.<br>
-      ‘남은 재료 한 번에 담기 도우미’에서는 목록을 복사해 용용이에게 맡기거나, 굵은 버튼으로 하나씩 빠르게 열 수 있어요.
+      ‘남은 재료 한 번에 담기 도우미’에서는 목록을 복사해 용용이에게 맡기거나, 굵은 버튼으로 하나씩 빠르게 열 수 있어요.<br>
+      <b>↺ 장보기 리셋</b>은 장보기 체크·직접 추가한 재료·집에 있는 식재료만 비우고, 담은 식단과 메모 기록은 그대로 둬요.
       <br>
       <button class="reset" type="button" data-action="reset">처음 상태로 초기화 (식단 포함)</button>
     </p>
@@ -733,7 +806,7 @@
       </button>
       <button class="tab" type="button" data-action="tab" data-tab="shop" id="tabShop">
         <span class="ic">🛒</span><span>컬리 장보기</span>
-        <span class="badge" id="tabBadge">11</span>
+        <span class="badge" id="tabBadge">25</span>
       </button>
     </div>
   </nav>
@@ -1106,40 +1179,44 @@
     { key: 'etc', label: '직접 추가', emoji: '✍️' }
   ];
 
-  /* 장보기 재료 — home 이 있으면 지난주에서 넘어온 ‘이월 재료’, qty·price 는 컬리 기준 예상 */
+  /* 장보기 재료 — home 이 있으면 지난주에서 넘어온 ‘이월 재료’의 참고 분량, qty·price 는 컬리 기준 예상
+     aliases 는 ‘집에 있는 식재료’ 입력과 맞춰 보는 다른 이름 (자동 ‘집에 있음’ 매칭용) */
   var ITEMS = [
-    { id: 'pork',      name: '돼지고기 앞다리살',  q: '돼지고기 국거리',  cat: 'meat', days: ['mon'], qty: '300g', price: 5980 },
-    { id: 'chicken',   name: '닭다리살',          q: '닭다리살',        cat: 'meat', days: ['tue'], qty: '400g', price: 6900 },
-    { id: 'shrimp',    name: '왕새우',            q: '왕새우',          cat: 'meat', days: ['fri'], qty: '10미', price: 8900 },
+    { id: 'pork',      name: '돼지고기 앞다리살',  q: '돼지고기 국거리',  cat: 'meat', days: ['mon'], qty: '300g', price: 5980, aliases: ['돼지고기', '앞다리살', '국거리'] },
+    { id: 'chicken',   name: '닭다리살',          q: '닭다리살',        cat: 'meat', days: ['tue'], qty: '400g', price: 6900, aliases: ['닭다리', '닭고기', '닭'] },
+    { id: 'shrimp',    name: '왕새우',            q: '왕새우',          cat: 'meat', days: ['fri'], qty: '10미', price: 8900, aliases: ['새우'] },
 
-    { id: 'mushroom',  name: '새송이버섯',        q: '새송이버섯',      cat: 'veg',  days: ['wed', 'thu'], qty: '2봉(4개)', price: 4480 },
+    { id: 'mushroom',  name: '새송이버섯',        q: '새송이버섯',      cat: 'veg',  days: ['wed', 'thu'], qty: '2봉(4개)', price: 4480, aliases: ['새송이', '버섯'] },
     { id: 'tomato',    name: '토마토',            q: '토마토',          cat: 'veg',  days: ['wed'], qty: '2개(300g)', price: 3480 },
-    { id: 'lettuce',   name: '양상추',            q: '양상추',          cat: 'veg',  days: ['fri'], qty: '1통', price: 2980 },
+    { id: 'lettuce',   name: '양상추',            q: '양상추',          cat: 'veg',  days: ['fri'], qty: '1통', price: 2980, aliases: ['상추'] },
     { id: 'apple',     name: '사과',              q: '사과',            cat: 'veg',  days: ['fri'], qty: '2개', price: 3480 },
     { id: 'sweetpotato', name: '고구마',          q: '고구마',          cat: 'veg',  days: ['thu'], qty: '2개(400g)', price: 3480 },
 
     { id: 'tofu',      name: '두부',              q: '두부',            cat: 'cold', days: ['thu'], qty: '1모', price: 3280 },
-    { id: 'egg',       name: '계란',              q: '계란',            cat: 'cold', days: ['tue', 'wed', 'fri'], qty: '10구', price: 4290 },
+    { id: 'egg',       name: '계란',              q: '계란',            cat: 'cold', days: ['tue', 'wed', 'fri'], qty: '10구', price: 4290, aliases: ['달걀'] },
 
-    { id: 'myeolchi',  name: '잔멸치',            q: '잔멸치',          cat: 'dry',  days: ['thu'], qty: '1봉(150g)', price: 4980 },
+    { id: 'myeolchi',  name: '잔멸치',            q: '잔멸치',          cat: 'dry',  days: ['thu'], qty: '1봉(150g)', price: 4980, aliases: ['멸치'] },
 
     { id: 'cabbage',   name: '양배추',            q: '양배추',          cat: 'veg',  days: ['mon'], home: '약 1/5통(350g)' },
-    { id: 'zucchini',  name: '애호박',            q: '애호박',          cat: 'veg',  days: ['tue'], home: '1/2개' },
-    { id: 'leek',      name: '대파',              q: '대파',            cat: 'veg',  days: ['mon', 'tue', 'wed', 'thu'], home: '약 1/2단' },
+    { id: 'zucchini',  name: '애호박',            q: '애호박',          cat: 'veg',  days: ['tue'], home: '1/2개', aliases: ['호박'] },
+    { id: 'leek',      name: '대파',              q: '대파',            cat: 'veg',  days: ['mon', 'tue', 'wed', 'thu'], home: '약 1/2단', aliases: ['파'] },
     { id: 'potato',    name: '감자',              q: '감자',            cat: 'veg',  days: ['mon', 'wed', 'fri'], home: '3~4개' },
     { id: 'onion',     name: '양파',              q: '양파',            cat: 'veg',  days: ['mon', 'wed', 'thu', 'fri'], home: '1~2개' },
 
-    { id: 'cheese',    name: '슬라이스 치즈',     q: '슬라이스 치즈',   cat: 'cold', days: ['fri'], home: '1장' },
+    { id: 'cheese',    name: '슬라이스 치즈',     q: '슬라이스 치즈',   cat: 'cold', days: ['fri'], home: '1장', aliases: ['치즈'] },
     { id: 'butter',    name: '버터',              q: '버터',            cat: 'cold', days: ['mon', 'wed', 'fri'], home: '약 125g' },
     { id: 'milk',      name: '우유',              q: '우유',            cat: 'cold', days: ['fri'], home: '약 200ml' },
-    { id: 'mayo',      name: '마요네즈',          q: '마요네즈',        cat: 'cold', days: ['fri'], home: '조금' },
+    { id: 'mayo',      name: '마요네즈',          q: '마요네즈',        cat: 'cold', days: ['fri'], home: '조금', aliases: ['마요'] },
 
-    { id: 'starch',    name: '감자전분',          q: '감자전분',        cat: 'dry',  days: ['wed', 'thu', 'fri'], home: '약 450g' },
+    { id: 'starch',    name: '감자전분',          q: '감자전분',        cat: 'dry',  days: ['wed', 'thu', 'fri'], home: '약 450g', aliases: ['전분'] },
     { id: 'flour',     name: '밀가루',            q: '밀가루',          cat: 'dry',  days: ['wed', 'fri'], home: '대부분' },
-    { id: 'anchovy',   name: '멸치다시팩',        q: '멸치 다시팩',     cat: 'dry',  days: ['mon', 'tue', 'wed', 'thu'], home: '9팩' },
+    { id: 'anchovy',   name: '멸치다시팩',        q: '멸치 다시팩',     cat: 'dry',  days: ['mon', 'tue', 'wed', 'thu'], home: '9팩', aliases: ['다시팩'] },
     { id: 'breadcrumbs', name: '빵가루',          q: '빵가루',          cat: 'dry',  days: [], home: '거의 없음' },
-    { id: 'curry',     name: '순한맛 카레가루',   q: '카레가루',        cat: 'dry',  days: [], home: '약 34g' }
+    { id: 'curry',     name: '순한맛 카레가루',   q: '카레가루',        cat: 'dry',  days: [], home: '약 34g', aliases: ['카레'] }
   ];
+
+  /* 저장 구조 버전 — 3부터는 이월 재료를 ‘집에 있음’으로 미리 채우지 않고, pantry(집에 있는 식재료)를 쓴다 */
+  var STATE_VERSION = 3;
 
   var BUCKETS = ['today', 'mon', 'tue', 'wed', 'thu', 'fri'];
   var DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
@@ -1161,12 +1238,12 @@
       b[d.key] = d.items.map(function (n) { return { name: n, done: false }; });
       memos[d.key] = '';
     });
-    /* 이월 재료는 이미 집에 있으니 ‘집에 있음’으로 미리 표시 */
-    var shop = {};
-    ITEMS.forEach(function (it) { if (it.home) shop[it.id] = 'have'; });
+    /* 장보기는 이제 처음부터 시작한다 — 이월 재료를 미리 ‘집에 있음’으로 채우지 않고
+       사용자가 ‘집에 있는 식재료(pantry)’에 적거나 체크한 것만 ‘집에 있음’이 된다 */
     return {
-      v: 2, week: PLAN_WEEK, tab: 'plan', day: 'today',
-      baskets: b, memos: memos, memosAt: {}, memoLog: [], shop: shop, shopItems: [], customMenus: []
+      v: STATE_VERSION, week: PLAN_WEEK, tab: 'plan', day: 'today',
+      baskets: b, memos: memos, memosAt: {}, memoLog: [],
+      shop: {}, shopItems: [], pantry: [], shopResetAt: '', customMenus: []
     };
   }
 
@@ -1272,6 +1349,9 @@
 
     /* 저장된 상태가 지난주 것이면 추천 식단과 장보기 체크를 새 주 기준으로 다시 채운다 */
     var sameWeek = saved.week === PLAN_WEEK;
+    /* v2 이하 저장값: 이월 재료 자동 ‘집에 있음’이 남아 있으니 장보기 상태만 비우고 새로 시작한다
+       (식단·메모·달력 기록·직접 추가한 메뉴는 그대로 살린다) */
+    var legacyShop = !(Number(saved.v) >= STATE_VERSION);
 
     if (saved.tab === 'shop' || saved.tab === 'plan') base.tab = saved.tab;
     if (sameWeek && typeof saved.day === 'string' && BUCKETS.indexOf(saved.day) !== -1) base.day = saved.day;
@@ -1292,19 +1372,30 @@
         if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) base.memosAt[k] = v;
       });
     }
-    if (sameWeek && saved.shop && typeof saved.shop === 'object') {
+    if (!legacyShop && sameWeek && saved.shop && typeof saved.shop === 'object') {
       Object.keys(saved.shop).forEach(function (k) {
         var v = saved.shop[k];
         if (v === 'cart' || v === 'have') base.shop[k] = v;
       });
     }
-    if (Array.isArray(saved.shopItems)) {
+    if (!legacyShop && Array.isArray(saved.shopItems)) {
       saved.shopItems.forEach(function (c) {
         var n = cleanName(c && c.name);
         if (n) base.shopItems.push({ id: String((c && c.id) || uid()), name: n });
       });
       base.shopItems = base.shopItems.slice(0, 60);
     }
+    /* 집에 있는 식재료(pantry)는 주가 바뀌어도 그대로 둔다 — 실제로 집에 있는 재료니까 */
+    if (Array.isArray(saved.pantry)) {
+      saved.pantry.forEach(function (p) {
+        var n = cleanPantryName(p && typeof p === 'object' ? p.name : p);
+        if (!n) return;
+        if (base.pantry.some(function (x) { return normText(x) === normText(n); })) return;
+        base.pantry.push(n);
+      });
+      base.pantry = base.pantry.slice(0, 80);
+    }
+    if (typeof saved.shopResetAt === 'string' && saved.shopResetAt) base.shopResetAt = saved.shopResetAt;
     if (Array.isArray(saved.customMenus)) {
       saved.customMenus.forEach(function (c) {
         var n = cleanName(c && c.name);
@@ -1319,7 +1410,8 @@
 
   var state = load();
   var shopFilter = 'all';        /* 'all' | 'plan' */
-  var shopGroup = 'all';         /* 'all' | 'new' | 'carry' */
+  var shopGroup = 'all';         /* 'all' | 'new'(집에 없음) | 'have'(집에 있음) */
+  var shopResetConfirm = false;  /* 장보기 리셋 인라인 확인 열림 */
   var menuCat = 'all';           /* 'all' | 'soup' | 'side' | 'main' | 'custom' */
   var search = '';
   var openRecipes = {};          /* 메뉴 이름 -> 펼침 */
@@ -1423,6 +1515,147 @@
     return NAVER_BASE + encodeURIComponent('컬리 ' + q);
   }
 
+  /* ---------- 집에 있는 식재료 (pantry) ---------- */
+  /* 비교용 글자: 소문자·공백 제거 (“양파 1개” → “양파1개”) */
+  function normText(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '');
+  }
+
+  function cleanPantryName(x) {
+    return String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, 24);
+  }
+
+  /* 장보기 항목과 맞춰 볼 이름 목록 — 품목 이름·검색어·다른 이름(aliases) */
+  function itemKeywords(it) {
+    var arr = it.custom ? [it.name] : [it.name, it.q].concat(it.aliases || []);
+    var out = [];
+    arr.forEach(function (k) {
+      var n = normText(k);
+      if (n && out.indexOf(n) === -1) out.push(n);
+    });
+    return out;
+  }
+
+  function itemById(id) {
+    var all = allItems();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+
+  /* 그 글자(공백 제거)가 장보기 항목의 이름과 정확히 같은 항목이 있는지 — 한 번 그릴 때의 품목 목록을 캐시 */
+  var pantryCache = null;
+  function pantryIndex() {
+    var items = state.shopItems || [];
+    var sig = (state.pantry || []).join('\u0001') + '\u0002' + items.length + '\u0002'
+      + items.map(function (c) { return c.name; }).join('\u0001');
+    if (pantryCache && pantryCache.sig === sig) return pantryCache;
+    var all = allItems();
+    var byId = {}, exact = {};
+    all.forEach(function (it) {
+      var kws = itemKeywords(it);
+      byId[it.id] = kws;
+      kws.forEach(function (k) { exact[k] = true; });
+    });
+    pantryCache = { sig: sig, byId: byId, exact: exact };
+    return pantryCache;
+  }
+
+  /* 이 품목에 매칭되는 ‘집에 있는 식재료’ 항목 이름 (없으면 null)
+     1) 이름이 정확히 같은 것 먼저 (감자 ≠ 감자전분)
+     2) 정확히 맞는 항목이 없는 입력만 부분 일치 (“양파 1개”→양파, “새송이버섯 1봉”→새송이버섯) */
+  function pantryHit(it) {
+    var pantry = state.pantry || [];
+    if (!pantry.length) return null;
+    var idx = pantryIndex();
+    var kws = idx.byId[it.id] || itemKeywords(it);
+    var i, j, n, k;
+    for (i = 0; i < pantry.length; i++) {
+      n = normText(pantry[i]);
+      if (n && kws.indexOf(n) !== -1) return pantry[i];
+    }
+    for (i = 0; i < pantry.length; i++) {
+      n = normText(pantry[i]);
+      if (n.length < 2) continue;
+      if (idx.exact[n]) continue;
+      for (j = 0; j < kws.length; j++) {
+        k = kws[j];
+        if (k.length < 2) continue;
+        if (n.indexOf(k) !== -1 || k.indexOf(n) !== -1) return pantry[i];
+      }
+    }
+    return null;
+  }
+
+  /* 장보기 항목의 실제 상태 — 직접 체크(state.shop)가 우선, 없으면 pantry 매칭이면 ‘have’ */
+  function effectiveState(it) {
+    var s = state.shop[it.id];
+    if (s === 'cart' || s === 'have') return s;
+    return pantryHit(it) ? 'have' : '';
+  }
+
+  function removePantryEntry(name) {
+    state.pantry = (state.pantry || []).filter(function (p) { return p !== name; });
+  }
+
+  function addPantryTerms(raw) {
+    var parts = String(raw == null ? '' : raw).split(/[,，\n]/);
+    var added = [];
+    var dup = 0;
+    parts.forEach(function (p) {
+      var name = cleanPantryName(p);
+      if (!name) return;
+      var n = normText(name);
+      if (state.pantry.some(function (x) { return normText(x) === n; })) { dup++; return; }
+      state.pantry.push(name);
+      added.push(name);
+    });
+    if (!added.length) {
+      toast(dup ? '이미 집에 있는 식재료에 적어 둔 이름이에요' : '재료 이름을 적어 주세요');
+      return;
+    }
+    if (state.pantry.length > 80) state.pantry = state.pantry.slice(0, 80);
+    save();
+    render();
+    var matched = 0;
+    allItems().forEach(function (it) { if (pantryHit(it)) matched++; });
+    toast('집에 있는 식재료 ' + added.length + '개를 추가했어요'
+      + (matched ? ' · 장보기 ' + matched + '개를 집에 있음으로 표시' : ''));
+  }
+
+  function delPantry(name) {
+    var before = (state.pantry || []).length;
+    removePantryEntry(name);
+    if (state.pantry.length === before) return;
+    save();
+    render();
+    toast('‘' + name + '’을(를) 집에 있는 식재료에서 뺐어요');
+  }
+
+  function renderPantry() {
+    var list = state.pantry || [];
+    var cnt = $('pantryCount');
+    if (cnt) cnt.textContent = list.length + '개';
+    var chips = $('pantryChips');
+    if (chips) {
+      if (!list.length) {
+        chips.innerHTML = '<p class="pantry-empty">아직 적어 둔 재료가 없어요. 지금 집에 있는 재료를 적으면 장보기 목록에서 자동으로 ‘집에 있음’이 돼요. 쉼표(,)로 여러 개를 한 번에 넣을 수 있어요.</p>';
+      } else {
+        chips.innerHTML = list.map(function (name) {
+          return '<button class="pchip" type="button" data-action="pantry-del" data-name="' + esc(name) + '"'
+            + ' aria-label="' + esc(name + ' — 집에 있는 식재료에서 빼기') + '">'
+            + '<span class="pn">' + esc(name) + '</span><span class="px" aria-hidden="true">×</span></button>';
+        }).join('');
+      }
+    }
+    var box = $('shopResetConfirm');
+    if (box) box.hidden = !shopResetConfirm;
+    var rb = $('shopResetBtn');
+    if (rb) {
+      rb.classList.toggle('on', shopResetConfirm);
+      rb.setAttribute('aria-expanded', shopResetConfirm ? 'true' : 'false');
+    }
+  }
+
   function todayKey() {
     var keys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
     var k = keys[new Date().getDay()];
@@ -1520,8 +1753,9 @@
       var need = neededIds();
       all = all.filter(function (it) { return it.custom || need[it.id]; });
     }
-    if (shopGroup === 'new') return all.filter(function (it) { return !it.home; });
-    if (shopGroup === 'carry') return all.filter(function (it) { return !!it.home; });
+    /* ‘집에 있음’은 직접 체크했거나 집에 있는 식재료(pantry)와 매칭된 품목 기준 */
+    if (shopGroup === 'new') return all.filter(function (it) { return effectiveState(it) !== 'have'; });
+    if (shopGroup === 'have') return all.filter(function (it) { return effectiveState(it) === 'have'; });
     return all;
   }
 
@@ -1529,8 +1763,9 @@
     var arr = list || allItems();
     var cart = 0, have = 0;
     arr.forEach(function (it) {
-      if (state.shop[it.id] === 'cart') cart++;
-      else if (state.shop[it.id] === 'have') have++;
+      var st = effectiveState(it);
+      if (st === 'cart') cart++;
+      else if (st === 'have') have++;
     });
     return { total: arr.length, cart: cart, have: have, left: arr.length - cart - have };
   }
@@ -1560,7 +1795,7 @@
     var e = eatenStats();
     $('chipDays').textContent = '메뉴 ' + menuList().length + '종';
     $('chipEaten').textContent = '먹음 ' + e.done + '/' + e.total;
-    $('chipLeft').textContent = '새로 살 재료 ' + c.left + '개';
+    $('chipLeft').textContent = '남은 재료 ' + c.left + '개';
     $('dots').innerHTML = DAY_KEYS.map(function (k) {
       var arr = state.baskets[k] || [];
       var on = arr.length > 0 && arr.every(function (m) { return m.done; });
@@ -2028,11 +2263,17 @@
     }
 
     lines.push('');
+    lines.push('[집에 있는 식재료]');
+    var pantryList = state.pantry || [];
+    if (pantryList.length) lines.push('· ' + pantryList.join(', '));
+    else lines.push('· (입력한 재료가 없어요)');
+
+    lines.push('');
     lines.push('용용이, 이번 주 기록이야. 다음 주 식단에 반영해 줘.');
 
     return {
       text: lines.join('\n'),
-      empty: total === 0 && notes.length === 0 && recs.length === 0,
+      empty: total === 0 && notes.length === 0 && recs.length === 0 && pantryList.length === 0,
       menus: total,
       records: recs.length
     };
@@ -2200,12 +2441,13 @@
 
   /* ---------- render: 장보기 ---------- */
   function renderShop() {
+    renderPantry();
     var all = allItems();
     var active = activeItems();
     var need = neededIds();
     var planBase = all.filter(function (it) { return it.custom || need[it.id]; });
     var planCount = planBase.length;
-    /* 요약은 ‘담은 메뉴 재료만’ 범위만 따르고, 이월/새로 살 것 필터에는 흔들리지 않는다 */
+    /* 요약은 ‘담은 메뉴 재료만’ 범위만 따르고, 새로 살 것/집에 있음 필터에는 흔들리지 않는다 */
     var summarySet = shopFilter === 'plan' ? planBase : all;
     var c = counts(summarySet);
 
@@ -2219,25 +2461,25 @@
     var note = $('filterNote');
     var hiddenCount = all.length - planCount;
     var groupBase = shopFilter === 'plan' ? planBase : all;
-    var newN = groupBase.filter(function (it) { return !it.home; }).length;
-    var carryN = groupBase.filter(function (it) { return !!it.home; }).length;
+    var haveN = groupBase.filter(function (it) { return effectiveState(it) === 'have'; }).length;
+    var newN = groupBase.length - haveN;
 
     $('lvAll').textContent = '재료 전체 ' + groupBase.length;
     $('lvNew').textContent = '🛒 새로 살 것 ' + newN;
-    $('lvCarry').textContent = '🏠 이월 재료 ' + carryN;
+    $('lvCarry').textContent = '🏠 집에 있음 ' + haveN;
     $('lvAll').classList.toggle('on', shopGroup === 'all');
     $('lvNew').classList.toggle('on', shopGroup === 'new');
-    $('lvCarry').classList.toggle('on', shopGroup === 'carry');
+    $('lvCarry').classList.toggle('on', shopGroup === 'have');
     $('lvAll').setAttribute('aria-selected', shopGroup === 'all' ? 'true' : 'false');
     $('lvNew').setAttribute('aria-selected', shopGroup === 'new' ? 'true' : 'false');
-    $('lvCarry').setAttribute('aria-selected', shopGroup === 'carry' ? 'true' : 'false');
+    $('lvCarry').setAttribute('aria-selected', shopGroup === 'have' ? 'true' : 'false');
 
-    if (shopGroup === 'carry') {
+    if (shopGroup === 'have') {
       note.hidden = false;
-      note.textContent = '지난주에서 넘어온 이월 재료 ' + carryN + '가지예요. 이미 집에 있어 기본을 ‘🏠 집에 있음’으로 두었어요 — 다 쓰면 버튼을 다시 눌러 체크를 풀면 돼요.';
+      note.textContent = '집에 있는 재료 ' + haveN + '가지예요 — 집에 있는 식재료에 적었거나 ‘🏠 집에 있음’으로 체크한 재료예요.';
     } else if (shopGroup === 'new') {
       note.hidden = false;
-      note.textContent = '이번 주에 새로 사야 하는 재료 ' + newN + '가지예요.';
+      note.textContent = '집에 있는 재료로 확인되지 않아 이번 주에 사야 하는 재료 ' + newN + '가지예요.';
     } else if (shopFilter === 'plan') {
       note.hidden = false;
       note.textContent = '내가 담은 메뉴 ' + allBasketEntries() + '개 기준 · 필요한 재료 ' + planCount + '개'
@@ -2259,10 +2501,10 @@
     $('sumTotal').textContent = String(c.total);
     $('sumBar').style.width = (c.total ? Math.round(((c.cart + c.have) / c.total) * 100) : 0) + '%';
 
-    /* 새로 살 재료의 예상 금액 (컬리 기준 예상 단가 × 1개) */
+    /* 새로 살 재료의 예상 금액 (컬리 기준 예상 단가 × 1개) — 이미 집에 있거나 담기 완료한 품목은 빼고 */
     var estTotal = 0, estN = 0;
     summarySet.forEach(function (it) {
-      if (it.price) { estTotal += it.price; estN++; }
+      if (it.price && !effectiveState(it)) { estTotal += it.price; estN++; }
     });
     var estBox = $('sumEst');
     if (estBox) {
@@ -2285,8 +2527,8 @@
       var items = active.filter(function (it) { return it.cat === cat.key; });
       if (!items.length) return '';
 
-      var open = items.filter(function (it) { return !state.shop[it.id]; });
-      var closed = items.filter(function (it) { return !!state.shop[it.id]; });
+      var open = items.filter(function (it) { return !effectiveState(it); });
+      var closed = items.filter(function (it) { return !!effectiveState(it); });
       var ordered = open.concat(closed);
 
       return ''
@@ -2303,22 +2545,27 @@
   }
 
   function itemHtml(it) {
-    var st = state.shop[it.id] || '';
+    var explicit = state.shop[it.id] || '';
+    var hit = pantryHit(it);
+    var st = explicit || (hit ? 'have' : '');
     var resolved = st === 'cart' || st === 'have';
     var dayTags = it.days.length
       ? it.days.map(function (k) { return '<span class="tag">' + dayLabel([k]) + '</span>'; }).join('')
       : (it.custom ? '<span class="tag">직접</span>' : '');
-    var homeTag = it.home
-      ? '<span class="tag home">🏠 이월' + (it.home === true ? '' : ' · ' + esc(it.home)) + '</span>'
+    var pantryTag = hit && explicit !== 'cart'
+      ? '<span class="tag pantry">🏠 보유' + (normText(hit) === normText(it.name) ? '' : ' · ' + esc(hit)) + '</span>'
       : '';
-    var tags = (homeTag || dayTags) ? '<span class="tags">' + homeTag + dayTags + '</span>' : '';
+    var homeTag = it.home
+      ? '<span class="tag home">이월 · ' + esc(it.home === true ? '있음' : it.home) + '</span>'
+      : '';
+    var tags = (homeTag || pantryTag || dayTags) ? '<span class="tags">' + pantryTag + homeTag + dayTags + '</span>' : '';
     var metaBits = [];
     if (it.qty) metaBits.push(it.qty);
     if (it.price) metaBits.push(won(it.price));
     var meta = metaBits.length ? '<span class="item-meta">' + esc(metaBits.join(' · ')) + '</span>' : '';
 
     return ''
-      + '<li class="item' + (resolved ? ' resolved' : '') + (it.home ? ' carry' : '') + '" id="item-' + esc(it.id) + '">'
+      + '<li class="item' + (resolved ? ' resolved' : '') + '" id="item-' + esc(it.id) + '">'
       +   '<div class="item-top">'
       +     '<span class="item-name">' + esc(it.name) + meta + '</span>'
       +     tags
@@ -2512,11 +2759,45 @@
   }
 
   function setShopState(id, next) {
+    var it = itemById(id);
+    if (!it) return;
     var cur = state.shop[id] || '';
-    if (cur === next) delete state.shop[id];
-    else state.shop[id] = next;
+    var hit = pantryHit(it);
+    var eff = cur || (hit ? 'have' : '');
+    var onLabel = next === 'cart' ? '담기 완료' : '집에 있음';
+
+    if (next === eff) {
+      /* 켜져 있는 버튼을 다시 누르면 해제 — pantry 매칭으로 켜져 있었으면 pantry에서도 뺀다 */
+      if (cur) delete state.shop[id];
+      if (next === 'have' && hit) removePantryEntry(hit);
+      save();
+      render();
+      if (next === 'have' && hit) toast('‘' + it.name + '’을(를) 집에 있는 식재료에서 빼서 ‘집에 있음’을 풀었어요');
+      else if (cur === 'cart' && hit) toast('‘' + it.name + '’ 담기 체크를 풀었어요 · 집에 있는 식재료라 ‘집에 있음’으로 돌아갔어요');
+      else toast('‘' + it.name + '’ ‘' + onLabel + '’ 체크를 풀었어요');
+      return;
+    }
+    state.shop[id] = next;
     save();
     render();
+    toast('‘' + it.name + '’ ' + onLabel + '으로 표시했어요');
+  }
+
+  /* 장보기만 처음부터 다시 — 담은 식단·메모·메모 기록·직접 추가한 메뉴는 그대로 */
+  function resetShop() {
+    state.shop = {};
+    state.shopItems = [];
+    state.pantry = [];
+    state.shopResetAt = new Date().toISOString();
+    openedQuick = {};
+    shopFilter = 'all';
+    shopGroup = 'all';
+    shopResetConfirm = false;
+    var fb = $('copyFallback');
+    if (fb) { fb.hidden = true; fb.textContent = ''; }
+    save();
+    render();
+    toast('장보기를 처음부터 다시 시작해요 · 체크·추가 재료·집에 있는 식재료를 비웠어요');
   }
 
   function addCustomItem(name) {
@@ -2531,8 +2812,8 @@
   }
 
   function remainingItems() {
-    /* 화면 필터와 상관없이 ‘이번 주에 실제로 사야 하는 재료’ 전체 */
-    return allItems().filter(function (it) { return !state.shop[it.id]; });
+    /* 화면 필터와 상관없이 ‘이번 주에 실제로 사야 하는 재료’ 전체 (집에 있는 식재료와 매칭된 품목 제외) */
+    return allItems().filter(function (it) { return !effectiveState(it); });
   }
 
   function buildCopyText() {
@@ -2555,6 +2836,8 @@
       lines.push('');
     });
     if (estTotal) lines.push('예상 합계 약 ' + won(estTotal) + ' (컬리 기준 예상 단가)');
+    var pantry = state.pantry || [];
+    if (pantry.length) lines.push('🏠 집에 있는 식재료: ' + pantry.join(', '));
     return lines.join('\n').trim();
   }
 
@@ -2687,7 +2970,7 @@
   }
 
   function setShopGroup(g) {
-    shopGroup = (g === 'new' || g === 'carry') ? g : 'all';
+    shopGroup = (g === 'new' || g === 'have') ? g : 'all';
     render();
   }
 
@@ -2717,6 +3000,16 @@
     if (action === 'menu-cat') { menuCat = el.getAttribute('data-cat'); renderMenuCats(); renderMenuList(); return; }
     if (action === 'shop-filter') { setShopFilter(el.getAttribute('data-filter')); return; }
     if (action === 'shop-group') { setShopGroup(el.getAttribute('data-group')); return; }
+    if (action === 'pantry-del') { delPantry(el.getAttribute('data-name')); return; }
+    if (action === 'shop-reset') {
+      shopResetConfirm = true;
+      renderPantry();
+      var rc = $('shopResetConfirm');
+      if (rc && rc.scrollIntoView) rc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+    if (action === 'shop-reset-cancel') { shopResetConfirm = false; renderPantry(); return; }
+    if (action === 'shop-reset-ok') { resetShop(); return; }
     if (action === 'jump') { ev.preventDefault(); jumpToItem(el.getAttribute('data-id')); return; }
     if (action === 'set-state') { setShopState(el.getAttribute('data-id'), el.getAttribute('data-state')); return; }
     if (action === 'del-custom') {
@@ -2744,7 +3037,7 @@
     if (action === 'reset') {
       askConfirm(
         '처음 상태로 되돌릴까요?',
-        '담은 메뉴, 먹음 체크, 메모, 날짜별 메모 기록, 직접 추가한 메뉴·재료, 장보기 체크가 모두 지워져요.',
+        '담은 메뉴, 먹음 체크, 메모, 날짜별 메모 기록, 직접 추가한 메뉴·재료, 장보기 체크·집에 있는 식재료가 모두 지워져요.',
         '초기화',
         function () {
           state = defaults();
@@ -2759,6 +3052,8 @@
           menuCat = 'all';
           shopFilter = 'all';
           shopGroup = 'all';
+          shopResetConfirm = false;
+          openedQuick = {};
           render();
           toast('처음 상태로 되돌렸어요');
         }
@@ -2780,6 +3075,7 @@
       if ($('recordModal') && $('recordModal').classList.contains('show')) { closeRecordModal(); return; }
       if ($('helperModal').classList.contains('show')) { $('helperModal').classList.remove('show'); return; }
       if ($('modal').classList.contains('show')) { confirmCb = null; $('modal').classList.remove('show'); return; }
+      if (shopResetConfirm) { shopResetConfirm = false; renderPantry(); return; }
     }
   });
 
@@ -2811,6 +3107,14 @@
     ev.preventDefault();
     var input = $('addInput');
     addCustomItem(input.value);
+    input.value = '';
+    input.focus();
+  });
+
+  $('pantryForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var input = $('pantryInput');
+    addPantryTerms(input.value);
     input.value = '';
     input.focus();
   });
